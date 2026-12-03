@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaiqa Kitchen | Fine Dining & Culinary Craft</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* Color & Typography Design Tokens */
+        :root {
+            --bg-dark: #120f0d;
+            --bg-card: #ffffff;
+            --bg-cream: #fbf8f3;
+            --accent: #d97724;
+            --accent-hover: #b85d12;
+            --gold: #e5b869;
+            --text-dark: #1c1917;
+            --text-muted: #57534e;
+            --border-light: rgba(28, 25, 23, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .serif { font-family: 'Playfair Display', serif; }
+
+        /* Glassmorphic Animated Header */
+        header {
+            background: rgba(18, 15, 13, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: #fff;
+            padding: 16px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(229, 184, 105, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+        }
+
+        .logo i {
+            color: var(--accent);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .logo:hover i { transform: rotate(-15deg) scale(1.15); }
+        .logo span { color: var(--gold); }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 22px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            color: #e7e5e4;
+            text-decoration: none;
+            font-size: 14.5px;
+            font-weight: 500;
+            cursor: pointer;
+            position: relative;
+            padding: 6px 0;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:not(.btn-login)::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--gold));
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:not(.btn-login):hover::after,
+        nav ul li a:not(.btn-login).active::after {
+            width: 100%;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--gold);
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, var(--accent), #ea580c);
+            color: #fff !important;
+            padding: 9px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(217, 119, 36, 0.35);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(217, 119, 36, 0.5);
+        }
+
+        /* Animated Live Kitchen Marquee Ticker */
+        .kitchen-ticker {
+            background: #191411;
+            color: #f5f5f4;
+            border-bottom: 1px solid rgba(229, 184, 105, 0.16);
+            padding: 9px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            font-size: 13px;
+            letter-spacing: 0.4px;
+        }
+
+        .ticker-track {
+            display: inline-flex;
+            gap: 38px;
+            animation: tickerScroll 28s linear infinite;
+        }
+
+        .kitchen-ticker:hover .ticker-track {
+            animation-play-state: paused;
+        }
+
+        .ticker-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #e7e5e4;
+        }
+
+        .ticker-item i {
+            color: var(--gold);
+            animation: pulseFlame 2s ease-in-out infinite;
+        }
+
+        @keyframes tickerScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes pulseFlame {
+            0%, 100% { transform: scale(1); opacity: 0.85; }
+            50% { transform: scale(1.22); opacity: 1; }
+        }
+
+        @keyframes floatBob {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+
+        /* Main & Smooth Page Reveal */
+        main {
+            flex: 1;
+            padding: 40px 5%;
+            max-width: 1280px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .page { display: none; }
+        .page.active {
+            display: block;
+            animation: pageReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .page.active .card,
+        .page.active .gallery-item,
+        .page.active .stat-item {
+            animation: cardStagger 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .page.active .grid .card:nth-child(2),
+        .page.active .gallery-grid .gallery-item:nth-child(2),
+        .page.active .stats-bar .stat-item:nth-child(2) {
+            animation-delay: 0.08s;
+        }
+
+        .page.active .grid .card:nth-child(3),
+        .page.active .gallery-grid .gallery-item:nth-child(3),
+        .page.active .stats-bar .stat-item:nth-child(3) {
+            animation-delay: 0.16s;
+        }
+
+        .page.active .grid .card:nth-child(4),
+        .page.active .gallery-grid .gallery-item:nth-child(4),
+        .page.active .stats-bar .stat-item:nth-child(4) {
+            animation-delay: 0.24s;
+        }
+
+        .page.active .grid .card:nth-child(5) {
+            animation-delay: 0.3s;
+        }
+
+        .page.active .grid .card:nth-child(6) {
+            animation-delay: 0.36s;
+        }
+
+        @keyframes cardStagger {
+            from { opacity: 0; transform: translateY(22px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes pageReveal {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Subpage Banner */
+        .page-banner {
+            background: linear-gradient(135deg, rgba(18, 15, 13, 0.85), rgba(38, 26, 18, 0.85)),
+                        url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
+            color: #fff;
+            padding: 68px 30px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 42px;
+            box-shadow: 0 16px 36px rgba(18, 15, 13, 0.16);
+        }
+
+        .page-banner h1 { font-size: clamp(32px, 4.5vw, 48px); margin-bottom: 12px; }
+        .page-banner p { color: #e7e5e4; max-width: 650px; margin: 0 auto; font-size: 16.5px; line-height: 1.6; }
+
+        /* Hero Section with Ken Burns Zoom */
+        .hero {
+            position: relative;
+            border-radius: 22px;
+            overflow: hidden;
+            padding: 115px 40px;
+            text-align: center;
+            color: #fff;
+            box-shadow: 0 20px 45px rgba(18, 15, 13, 0.22);
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(18, 15, 13, 0.52) 0%, rgba(18, 15, 13, 0.88) 100%),
+                        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1500&q=85') center/cover no-repeat;
+            animation: slowZoom 18s ease-in-out infinite alternate;
+            z-index: 0;
+        }
+
+        @keyframes slowZoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.08); }
+        }
+
+        .hero-content { position: relative; z-index: 1; max-width: 750px; margin: 0 auto; }
+
+        .badge {
+            display: inline-block;
+            background: rgba(229, 184, 105, 0.18);
+            border: 1px solid rgba(229, 184, 105, 0.5);
+            color: var(--gold);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.15; margin-bottom: 18px; }
+        .hero p { font-size: 17.5px; line-height: 1.65; color: #e7e5e4; margin-bottom: 30px; }
+
+        .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+        .floating-chef-pill {
+            position: absolute;
+            right: 28px;
+            bottom: 26px;
+            z-index: 2;
+            background: rgba(18, 15, 13, 0.78);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(229, 184, 105, 0.35);
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+            animation: floatBob 4.2s ease-in-out infinite;
+        }
+
+        .floating-chef-pill i {
+            color: var(--gold);
+            font-size: 20px;
+        }
+
+        @media (max-width: 720px) {
+            .floating-chef-pill { display: none; }
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--accent), #ea580c);
+            color: #fff;
+            padding: 13px 28px;
+            border: none;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 8px 20px rgba(217, 119, 36, 0.3);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 26px rgba(217, 119, 36, 0.45);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover { background: rgba(255, 255, 255, 0.22); }
+
+        /* Stats Strip */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            background: #fff;
+            padding: 28px;
+            border-radius: 18px;
+            margin-top: -36px;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--border-light);
+            text-align: center;
+        }
+
+        .stat-item h3 { font-size: 32px; color: var(--accent); margin-bottom: 4px; }
+        .stat-item p { font-size: 13px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; }
+
+        /* Section Headers */
+        .section-header { text-align: center; max-width: 650px; margin: 55px auto 34px; }
+        .section-header span { color: var(--accent); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; }
+        .section-header h2 { font-size: 34px; margin-top: 6px; color: var(--text-dark); }
+
+        /* Filter Tabs */
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .filter-btn {
+            padding: 10px 22px;
+            border-radius: 50px;
+            border: 1.5px solid #e7e5e4;
+            background: #fff;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+            box-shadow: 0 6px 16px rgba(217, 119, 36, 0.3);
+        }
+
+        /* Cards Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+            gap: 28px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 38px rgba(18, 15, 13, 0.12);
+        }
+
+        .card-img-wrap { overflow: hidden; height: 215px; position: relative; }
+        .card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+        .card:hover img { transform: scale(1.09); }
+
+        .tag-pill {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: rgba(18, 15, 13, 0.84);
+            color: var(--gold);
+            padding: 5px 13px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .card-body { padding: 24px; }
+        .card-body h3 { font-size: 21px; margin-bottom: 10px; color: var(--text-dark); }
+        .card-body p { color: var(--text-muted); line-height: 1.6; font-size: 14.5px; }
+
+        .card-footer {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price { font-weight: 700; color: var(--accent); font-size: 18px; }
+
+        .icon-circle {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: rgba(217, 119, 36, 0.12);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .icon-circle {
+            background: var(--accent);
+            color: #fff;
+            transform: rotate(6deg) scale(1.06);
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            height: 260px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(18, 15, 13, 0.88), transparent 60%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            color: #fff;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+        /* Contact Layout & Forms */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        .info-box {
+            background: var(--bg-dark);
+            color: #fff;
+            padding: 36px;
+            border-radius: 20px;
+            box-shadow: 0 16px 36px rgba(18, 15, 13, 0.16);
+        }
+
+        .info-box h3 { font-size: 26px; margin-bottom: 14px; color: var(--gold); }
+        .info-row { display: flex; gap: 14px; margin-top: 22px; align-items: flex-start; }
+        .info-row i { color: var(--accent); font-size: 18px; margin-top: 4px; }
+
+        .form-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 38px;
+            border-radius: 20px;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.07);
+        }
+
+        .form-container h2 { text-align: center; font-size: 28px; margin-bottom: 8px; }
+        .form-subtitle { text-align: center; color: var(--text-muted); font-size: 14px; margin-bottom: 24px; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; margin-bottom: 7px; font-weight: 600; font-size: 13.5px; color: var(--text-dark); }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #e7e5e4;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14.5px;
+            background: #fafaf9;
+            transition: all 0.25s ease;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(217, 119, 36, 0.12);
+        }
+
+        /* Status Banner inside Preview (replaces native alert) */
+        .status-banner {
+            display: none;
+            max-width: 760px;
+            margin: 0 auto 24px;
+            padding: 14px 20px;
+            border-radius: 12px;
+            background: #1c1917;
+            color: #fef3c7;
+            border-left: 4px solid var(--accent);
+            font-size: 14px;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .status-banner.show {
+            display: flex;
+            animation: pageReveal 0.3s ease;
+        }
+
+        /* Rich Multi-Column Footer */
+        footer {
+            background: var(--bg-dark);
+            color: #d6d3d1;
+            padding: 55px 5% 28px;
+            margin-top: 70px;
+            border-top: 1px solid rgba(229, 184, 105, 0.18);
+        }
+
+        .footer-grid {
+            max-width: 1280px;
+            margin: 0 auto 36px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 32px;
+        }
+
+        .footer-logo { font-family: 'Playfair Display', serif; font-size: 24px; color: #fff; margin-bottom: 12px; }
+        .footer-logo span { color: var(--gold); }
+        footer h4 { color: var(--gold); font-size: 18px; margin-bottom: 14px; }
+        footer ul { list-style: none; }
+        footer ul li { margin-bottom: 9px; }
+        footer ul li a { color: #a8a29e; text-decoration: none; font-size: 14px; cursor: pointer; transition: color 0.3s; }
+        footer ul li a:hover { color: var(--accent); }
+        footer p { font-size: 14px; color: #a8a29e; line-height: 1.65; margin-bottom: 8px; }
+
+        .footer-bottom {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .social-icons { display: flex; gap: 12px; }
+        .social-icons a {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 860px) {
+            header { flex-direction: column; gap: 14px; padding: 16px 20px; }
+            nav ul { justify-content: center; gap: 14px; }
+            .contact-layout { grid-template-columns: 1fr; }
+            .footer-bottom { justify-content: center; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- GLASSMORPHIC HEADER & NAVBAR -->
+    <header>
+        <a class="logo" onclick="showPage('home')"><i class="fas fa-utensils"></i> Zaiqa <span>Kitchen</span></a>
+        <nav>
+            <ul>
+                <li><a id="nav-home" class="active" onclick="showPage('home')">Home</a></li>
+                <li><a id="nav-about" onclick="showPage('about')">About</a></li>
+                <li><a id="nav-menu" onclick="showPage('menu')">Food Menu</a></li>
+                <li><a id="nav-services" onclick="showPage('services')">Our Services</a></li>
+                <li><a id="nav-gallery" onclick="showPage('gallery')">Gallery</a></li>
+                <li><a id="nav-blogs" onclick="showPage('blogs')">Blogs</a></li>
+                <li><a id="nav-contact" onclick="showPage('contact')">Contact</a></li>
+                <li><a id="nav-auth" class="btn-login" onclick="showPage('auth')"><i class="fas fa-user"></i> Login / Signup</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ANIMATED LIVE KITCHEN MARQUEE TICKER -->
+    <div class="kitchen-ticker" aria-label="Live Kitchen Highlights">
+        <div class="ticker-track">
+            <span class="ticker-item"><i class="fas fa-fire"></i> Live Charcoal BBQ Open From 12:00 PM Daily</span>
+            <span class="ticker-item"><i class="fas fa-star"></i> Chef Special: Shahi Chicken Dum Biryani — Rs. 950</span>
+            <span class="ticker-item"><i class="fas fa-truck"></i> Express Doorstep Delivery Across Lahore</span>
+            <span class="ticker-item"><i class="fas fa-utensils"></i> Grand Family Feast Combo (6 Persons) — Rs. 5,499</span>
+            <span class="ticker-item"><i class="fas fa-fire"></i> Live Charcoal BBQ Open From 12:00 PM Daily</span>
+            <span class="ticker-item"><i class="fas fa-star"></i> Chef Special: Shahi Chicken Dum Biryani — Rs. 950</span>
+            <span class="ticker-item"><i class="fas fa-truck"></i> Express Doorstep Delivery Across Lahore</span>
+            <span class="ticker-item"><i class="fas fa-utensils"></i> Grand Family Feast Combo (6 Persons) — Rs. 5,499</span>
+        </div>
+    </div>
+
+    <main>
+        <!-- Interactive Status Banner for Preview Feedback -->
+        <div id="statusBanner" class="status-banner" role="status">
+            <span id="statusText"></span>
+            <button type="button" onclick="hideStatus()" style="background:none;border:none;color:#fbbf24;cursor:pointer;font-weight:700;">Dismiss</button>
+        </div>
+
+        <!-- PAGE 1: HOME -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <div class="hero-bg"></div>
+                <div class="hero-content">
+                    <span class="badge">Authentic Culinary Experience</span>
+                    <h1>Where Every Dish Tells a Story of Flavor</h1>
+                    <p>Handcrafted recipes prepared daily with aromatic whole spices, farm-fresh ingredients, and warm hospitality.</p>
+                    <div class="hero-actions">
+                        <button class="btn" onclick="showPage('menu')"><i class="fas fa-book-open"></i> Explore Food Menu</button>
+                        <button class="btn btn-outline" onclick="showPage('contact')"><i class="fas fa-calendar-check"></i> Book a Table</button>
+                    </div>
+                </div>
+                <div class="floating-chef-pill">
+                    <i class="fas fa-hat-chef"></i>
+                    <div>
+                        <strong style="display:block;color:var(--gold);">Freshly Roasted Spices</strong>
+                        <span style="color:#d6d3d1;font-size:12px;">Prepared every morning</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-bar">
+                <div class="stat-item"><h3>15+</h3><p>Master Chefs</p></div>
+                <div class="stat-item"><h3>50+</h3><p>Signature Dishes</p></div>
+                <div class="stat-item"><h3>100%</h3><p>Fresh Ingredients</p></div>
+                <div class="stat-item"><h3>4.9 ★</h3><p>Guest Rating</p></div>
+            </div>
+
+            <div class="section-header">
+                <span>Chef's Selection</span>
+                <h2>Featured Signature Dishes</h2>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <span class="tag-pill">Bestseller</span>
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/120f0d/e5b869?text=Artisan+Pizza'" alt="Artisan Pizza">
+                    </div>
+                    <div class="card-body">
+                        <h3>Artisan Supreme Pizza</h3>
+                        <p>Crispy wood-fired crust layered with roasted peppers, black olives, herbs, and rich mozzarella.</p>
+                        <div class="card-footer">
+                            <span class="price">Rs. 1,450</span>
+                            <button class="btn" style="padding: 8px 18px; font-size: 13px;" onclick="orderDish('Artisan Supreme Pizza')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <span class="tag-pill">House Special</span>
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/120f0d/e5b869?text=Charcoal+BBQ'" alt="BBQ Platter">
+                    </div>
+                    <div class="card-body">
+                        <h3>Royal Charcoal BBQ Platter</h3>
+                        <p>Tender marinated skewers flame-grilled to perfection, served with fragrant rice and mint chutney.</p>
+                        <div class="card-footer">
+                            <span class="price">Rs. 1,850</span>
+                            <button class="btn" style="padding: 8px 18px; font-size: 13px;" onclick="orderDish('Royal Charcoal BBQ Platter')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <span class="tag-pill">Chef's Choice</span>
+                        <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/120f0d/e5b869?text=Dum+Biryani'" alt="Dum Biryani">
+                    </div>
+                    <div class="card-body">
+                        <h3>Shahi Dum Biryani</h3>
+                        <p>Long-grain basmati rice slow-cooked with saffron, caramelized onions, and aromatic house spices.</p>
+                        <div class="card-footer">
+                            <span class="price">Rs. 950</span>
+                            <button class="btn" style="padding: 8px 18px; font-size: 13px;" onclick="orderDish('Shahi Dum Biryani')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <span class="tag-pill">Sweet Dish</span>
+                        <img src="https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/120f0d/e5b869?text=Chocolate+Lava'" alt="Belgian Chocolate Lava Cake">
+                    </div>
+                    <div class="card-body">
+                        <h3>Belgian Chocolate Lava Cake</h3>
+                        <p>Warm dark chocolate cake with a rich molten center, topped with vanilla bean ice cream and berries.</p>
+                        <div class="card-footer">
+                            <span class="price">Rs. 650</span>
+                            <button class="btn" style="padding: 8px 18px; font-size: 13px;" onclick="orderDish('Belgian Chocolate Lava Cake')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <span class="tag-pill">Sweet Dish</span>
+                        <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/120f0d/e5b869?text=Zafrani+Kheer'" alt="Shahi Zafrani Kheer">
+                    </div>
+                    <div class="card-body">
+                        <h3>Shahi Zafrani Kheer</h3>
+                        <p>Slow-simmered creamy rice pudding infused with Kashmiri saffron, green cardamom, and roasted pistachios.</p>
+                        <div class="card-footer">
+                            <span class="price">Rs. 520</span>
+                            <button class="btn" style="padding: 8px 18px; font-size: 13px;" onclick="orderDish('Shahi Zafrani Kheer')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <span class="tag-pill">Sweet Dish</span>
+                        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/120f0d/e5b869?text=Pistachio+Kunafa'" alt="Pistachio Kunafa">
+                    </div>
+                    <div class="card-body">
+                        <h3>Crispy Pistachio Kunafa</h3>
+                        <p>Golden shredded pastry layered with sweet cheese cream, rosewater syrup, and crushed green pistachios.</p>
+                        <div class="card-footer">
+                            <span class="price">Rs. 790</span>
+                            <button class="btn" style="padding: 8px 18px; font-size: 13px;" onclick="orderDish('Crispy Pistachio Kunafa')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <span>Why Guests Love Us</span>
+                <h2>The Zaiqa Experience</h2>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="icon-circle"><i class="fas fa-fire-alt"></i></div>
+                        <h3>Live Charcoal Grill</h3>
+                        <p>Freshly marinated meats grilled over natural hardwood charcoal for authentic smoky aroma.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="icon-circle"><i class="fas fa-truck"></i></div>
+                        <h3>35-Minute Express Delivery</h3>
+                        <p>Insulated packaging keeps every dish hot, crisp, and fresh right to your doorstep.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="icon-circle"><i class="fas fa-utensils"></i></div>
+                        <h3>Family & Private Dining</h3>
+                        <p>Elegant seating spaces designed for family celebrations, corporate dinners, and gatherings.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 2: ABOUT -->
+        <section id="about" class="page">
+            <div class="page-banner">
+                <h1>Our Culinary Story</h1>
+                <p>A decade of passion, authentic recipes, and warm hospitality brought straight from our kitchen to your table.</p>
+            </div>
+
+            <div class="card" style="padding: 38px; margin-bottom: 40px;">
+                <h2 style="font-size: 30px; margin-bottom: 14px; text-align: center;">Tradition Meets Modern Dining</h2>
+                <p style="font-size: 16px; line-height: 1.8; color: var(--text-muted); text-align: center; max-width: 840px; margin: 0 auto;">
+                    Founded in Lahore, Zaiqa Kitchen began with a simple promise: serve food cooked with the same honesty, fresh whole spices, and care as a home-cooked feast. Today, our team of master chefs blends traditional Desi heritage with contemporary continental favorites.
+                </p>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="icon-circle"><i class="fas fa-leaf"></i></div>
+                        <h3>100% Farm-Fresh Produce</h3>
+                        <p>We handpick vegetables, herbs, and fresh cuts every morning—never using artificial preservatives.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="icon-circle"><i class="fas fa-shield-alt"></i></div>
+                        <h3>Certified Hygiene Standards</h3>
+                        <p>Our open-standard kitchen follows strict sanitization protocols at every stage of food preparation.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="icon-circle"><i class="fas fa-award"></i></div>
+                        <h3>Award-Winning Chefs</h3>
+                        <p>Led by culinary specialists with over 15 years of experience in Mughlai, BBQ, and continental cuisine.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <span>Culinary Leadership</span>
+                <h2>Meet Our Master Chefs</h2>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/120f0d/e5b869?text=Chef+Tariq'" alt="Head Chef">
+                    </div>
+                    <div class="card-body">
+                        <h3>Chef Tariq Mahmood</h3>
+                        <p><strong>Executive Head Chef</strong> — 18 years of mastery in traditional Karahi, Dum Pukht, and royal spice blending.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/120f0d/e5b869?text=Chef+Bilal'" alt="Grill Chef">
+                    </div>
+                    <div class="card-body">
+                        <h3>Chef Bilal Ahmed</h3>
+                        <p><strong>BBQ & Grill Specialist</strong> — Expert in live charcoal marinades, Seekh Kebabs, and smokehouse platters.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1581299894007-aaa50297cf16?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/120f0d/e5b869?text=Chef+Sana'" alt="Pastry Chef">
+                    </div>
+                    <div class="card-body">
+                        <h3>Chef Sana Farooq</h3>
+                        <p><strong>Desserts & Continental Lead</strong> — Creator of our signature molten lava cakes, kunafa, and artisan pizzas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 3: FOOD MENU (WITH CATEGORY FILTER TABS) -->
+        <section id="menu" class="page">
+            <div class="page-banner">
+                <h1>Our Full Food Menu</h1>
+                <p>Explore our handcrafted selection of Desi, Live BBQ, Fast Food, Desserts, and Refreshing Beverages.</p>
+            </div>
+
+            <div class="filter-tabs">
+                <button type="button" class="filter-btn active" onclick="filterMenu('all', this)">All Dishes</button>
+                <button type="button" class="filter-btn" onclick="filterMenu('desi', this)">Desi & Biryani</button>
+                <button type="button" class="filter-btn" onclick="filterMenu('bbq', this)">BBQ & Grill</button>
+                <button type="button" class="filter-btn" onclick="filterMenu('fastfood', this)">Burgers & Pizza</button>
+                <button type="button" class="filter-btn" onclick="filterMenu('desserts', this)">Desserts & Drinks</button>
+            </div>
+
+            <div class="grid">
+                <div class="card menu-card" data-category="desi">
+                    <div class="card-img-wrap">
+                        <span class="tag-pill">Desi Classic</span>
+                        <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/120f0d/e5b869?text=Dum+Biryani'" alt="Dum Biryani">
+                    </div>
+                    <div class="card-body">
+                        <h3>Shahi Chicken Dum Biryani</h3>
+                        <p>Fragrant saffron basmati rice layered with spiced chicken, fried onions, and raita.</p>
+                        <div class="card-footer">
+                            <span class="price">Rs. 950</span>
+                            <button class="btn" style="padding: 8px 18px; font-size: 13px;" onclick="orderDish('Shahi Chicken Dum Biryani')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card menu-card" data-category="desi">
+                    <div class="card-img-wrap">
+                        <span class="tag-pill">Bestseller</span>
+                        <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/120f0d/e5b869?text=Makhni+Handi'" alt="Makhni Handi">
+                    </div>
+                    <div class="card-body">
+                        <h3>Makhni Handi Karahi</h3>
+                        <p>Creamy tomato-based chicken handi simmered with butter, ginger juliennes, and green chilies.</p>
+                        <div class="card-footer">
+                            <span class="price">Rs. 1,650</span>
+                            <button class="btn" style="padding: 8px 18px; font-size: 13px;" onclick="orderDish('Makhni Handi Karahi')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card menu-card" data-category="bbq">
+                    <div class="card-img-wrap">
+                        <span class="tag-pill">BBQ Special</span>
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/120f0d/e5b869?text=BBQ+Platter'" alt="BBQ Platter">
+                    </div>
+                    <div class="card-body">
+                        <h3>Royal Charcoal BBQ Platter</h3>
+                        <p>Malai Boti, Reshmi Seekh Kebabs, Chicken Tikka, garlic naan, and tamarind sauce.</p>
+                        <div class="card-footer">
+                            <span class="price">Rs. 1,850</span>
+                            <button class="btn" style="padding: 8px 18px; font-size: 13px;" onclick="orderDish('Royal Charcoal BBQ Platter')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card menu-card" data-category="bbq">
+                    <div class="card-img-wrap">
+                        <span class="tag-pill">Chef's Grill</span>
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/120f0d/e5b869?text=Lamb+Chops'" alt="Lamb Chops">
+                    </div>
+                    <div class="card-body">
+                        <h3>Smoked Lamb Chops</h3>
+                        <p>Herb-crusted lamb chops grilled over live embers, served with mashed potatoes and pepper sauce.</p>
+                        <div class="card-footer">
+                            <span class="price">Rs. 2,200</span>
+                            <button class="btn" style="padding: 8px 18px; font-size: 13px;" onclick="orderDish('Smoked Lamb Chops')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card menu-card" data-category="fastfood">
+                    <div class="card-img-wrap">
+                        <span class="tag-pill">Wood-Fired</span>
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/120f0d/e5b869?text=Supreme+Pizza'" alt="Supreme Pizza">
+                    </div>
+                    <div class="card-body">
+                        <h3>Artisan Supreme Pizza (Large)</h3>
+                        <p>Hand-tossed crust loaded with smoked chicken, bell peppers, olives, mushrooms, and mozzarella.</p>
+                        <div class="card-footer">
+                            <span class="price">Rs. 1,450</span>
+                            <button class="btn" style="padding: 8px 18px; font-size: 13px;" onclick="orderDish('Artisan Supreme Pizza')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card menu-card" data-category="fastfood">
+                    <div class="card-img-wrap">
+                        <span class="tag-pill">Juicy Grill</span>
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/120f0d/e5b869?text=Smash+Burger'" alt="Smash Burger">
+                    </div>
+                    <div class="card-body">
+                        <h3>Double Smash Smoky Burger</h3>
+                        <p>Flame-grilled patties, melted cheddar, caramelized onions, crispy fries, and secret sauce.</p>
+                        <div class="card-footer">
+                            <span class="price">Rs. 850</span>
+                            <button class="btn" style="padding: 8px 18px; font-size: 13px;" onclick="orderDish('Double Smash Smoky Burger')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card menu-card" data-category="desserts">
+                    <div class="card-img-wrap">
+                        <span class="tag-pill">Sweet Finale</span>
+                        <img src="https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/120f0d/e5b869?text=Lava+Cake'" alt="Lava Cake">
+                    </div>
+                    <div class="card-body">
+                        <h3>Belgian Chocolate Lava Cake</h3>
+                        <p>Warm dark chocolate cake with a rich molten center, paired with vanilla bean ice cream.</p>
+                        <div class="card-footer">
+                            <span class="price">Rs. 650</span>
+                            <button class="btn" style="padding: 8px 18px; font-size: 13px;" onclick="orderDish('Belgian Chocolate Lava Cake')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card menu-card" data-category="desserts">
+                    <div class="card-img-wrap">
+                        <span class="tag-pill">Sweet Dish</span>
+                        <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/120f0d/e5b869?text=Zafrani+Kheer'" alt="Shahi Zafrani Kheer">
+                    </div>
+                    <div class="card-body">
+                        <h3>Shahi Zafrani Kheer</h3>
+                        <p>Slow-simmered creamy rice pudding infused with saffron, cardamom, and roasted pistachios.</p>
+                        <div class="card-footer">
+                            <span class="price">Rs. 520</span>
+                            <button class="btn" style="padding: 8px 18px; font-size: 13px;" onclick="orderDish('Shahi Zafrani Kheer')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card menu-card" data-category="desserts">
+                    <div class="card-img-wrap">
+                        <span class="tag-pill">Sweet Dish</span>
+                        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/120f0d/e5b869?text=Pistachio+Kunafa'" alt="Pistachio Kunafa">
+                    </div>
+                    <div class="card-body">
+                        <h3>Crispy Pistachio Kunafa</h3>
+                        <p>Golden pastry layered with sweet cheese cream, rosewater syrup, and crushed pistachios.</p>
+                        <div class="card-footer">
+                            <span class="price">Rs. 790</span>
+                            <button class="btn" style="padding: 8px 18px; font-size: 13px;" onclick="orderDish('Crispy Pistachio Kunafa')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card menu-card" data-category="desserts">
+                        <span class="tag-pill">Refreshing</span>
+                        <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/120f0d/e5b869?text=Mint+Margarita'" alt="Mint Margarita">
+                    </div>
+                    <div class="card-body">
+                        <h3>Fresh Mint & Lime Margarita</h3>
+                        <p>Crushed ice blended with garden mint leaves, fresh lime juice, and a hint of black salt.</p>
+                        <div class="card-footer">
+                            <span class="price">Rs. 380</span>
+                            <button class="btn" style="padding: 8px 18px; font-size: 13px;" onclick="orderDish('Fresh Mint & Lime Margarita')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 4: OUR SERVICES -->
+        <section id="services" class="page">
+            <div class="page-banner">
+                <h1>Our Hospitality Services</h1>
+                <p>Whether you are dining in with family, ordering at home, or hosting a grand event, we deliver perfection.</p>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/120f0d/e5b869?text=Family+Dine-In'" alt="Dine In">
+                    </div>
+                    <div class="card-body">
+                        <h3>Luxury Family Dine-In</h3>
+                        <p>Warm ambiance, comfortable family booths, and attentive table service for unforgettable dinners.</p>
+                        <div class="card-footer">
+                            <span style="font-size: 13px; color: var(--text-muted);"><i class="fas fa-clock"></i> 12 PM – 1 AM</span>
+                            <button class="btn" style="padding: 8px 18px; font-size: 13px;" onclick="showPage('contact')">Reserve Table</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/120f0d/e5b869?text=Home+Delivery'" alt="Delivery">
+                    </div>
+                    <div class="card-body">
+                        <h3>Express Home Delivery</h3>
+                        <p>Tamper-proof thermal packaging ensures piping hot food arrives at your doorstep within 35 minutes.</p>
+                        <div class="card-footer">
+                            <span style="font-size: 13px; color: var(--text-muted);"><i class="fas fa-bolt"></i> Fast Dispatch</span>
+                            <button class="btn" style="padding: 8px 18px; font-size: 13px;" onclick="showPage('menu')">Order Food</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/120f0d/e5b869?text=Event+Catering'" alt="Catering">
+                    </div>
+                    <div class="card-body">
+                        <h3>Wedding & Corporate Catering</h3>
+                        <p>Full-service live BBQ stations, buffet setups, and customized multi-course menus for 30 to 500 guests.</p>
+                        <div class="card-footer">
+                            <span style="font-size: 13px; color: var(--text-muted);"><i class="fas fa-users"></i> Custom Packages</span>
+                            <button class="btn" style="padding: 8px 18px; font-size: 13px;" onclick="showPage('contact')">Get Quote</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <span>Event & Family Deals</span>
+                <h2>Special Combo Packages</h2>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="icon-circle"><i class="fas fa-user-friends"></i></div>
+                        <h3>Couples Dinner Platter</h3>
+                        <p>1 Half Karahi, 4 Seekh Kebabs, 3 Garlic Naans, Fresh Salad, Raita, and 2 Mint Margaritas.</p>
+                        <div class="card-footer">
+                            <span class="price">Rs. 2,499</span>
+                            <button class="btn" style="padding: 8px 18px; font-size: 13px;" onclick="orderDish('Couples Dinner Platter')">Book Deal</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="icon-circle"><i class="fas fa-users"></i></div>
+                        <h3>Grand Family Feast (6 Persons)</h3>
+                        <p>Full Chicken Karahi, 12 pcs BBQ Mix, 2 Biryani Portions, 6 Naans, 1.5L Drink & Dessert.</p>
+                        <div class="card-footer">
+                            <span class="price">Rs. 5,499</span>
+                            <button class="btn" style="padding: 8px 18px; font-size: 13px;" onclick="orderDish('Grand Family Feast')">Book Deal</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="icon-circle"><i class="fas fa-briefcase"></i></div>
+                        <h3>Corporate Lunch Box</h3>
+                        <p>Individual executive meal boxes with Biryani or Grill, Naan, Salad, and Sweet Dish for office teams.</p>
+                        <div class="card-footer">
+                            <span class="price">Rs. 890 / Box</span>
+                            <button class="btn" style="padding: 8px 18px; font-size: 13px;" onclick="orderDish('Corporate Lunch Box')">Inquire Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 5: GALLERY -->
+        <section id="gallery" class="page">
+            <div class="page-banner">
+                <h1>Food & Ambiance Gallery</h1>
+                <p>A glimpse inside Zaiqa Kitchen—our signature dishes, live charcoal grill, and warm dining atmosphere.</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/120f0d/e5b869?text=Dining+Hall'" alt="Main Dining Hall">
+                    <div class="gallery-overlay"><h3>Main Dining Lounge</h3><p>Warm ambient lighting for family evenings</p></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/120f0d/e5b869?text=Charcoal+Grill'" alt="Charcoal BBQ">
+                    <div class="gallery-overlay"><h3>Live Charcoal Grill</h3><p>Fresh skewers flame-roasted to order</p></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/120f0d/e5b869?text=Wood+Fired+Pizza'" alt="Wood Fired Pizza">
+                    <div class="gallery-overlay"><h3>Artisan Wood-Fired Pizza</h3><p>Hand-stretched dough & melted mozzarella</p></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/120f0d/e5b869?text=Dum+Biryani'" alt="Royal Biryani">
+                    <div class="gallery-overlay"><h3>Shahi Dum Biryani</h3><p>Slow-cooked saffron basmati perfection</p></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/120f0d/e5b869?text=Smash+Burger'" alt="Smoky Burger">
+                    <div class="gallery-overlay"><h3>Double Smash Burger</h3><p>Juicy grilled patties with aged cheddar</p></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/120f0d/e5b869?text=Chocolate+Lava'" alt="Chocolate Dessert">
+                    <div class="gallery-overlay"><h3>Molten Chocolate Lava</h3><p>Rich dark chocolate dessert finale</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 6: BLOGS -->
+        <section id="blogs" class="page">
+            <div class="page-banner">
+                <h1>Culinary Journal & Blogs</h1>
+                <p>Chef stories, spice secrets, seasonal cooking tips, and behind-the-scenes recipes from Zaiqa Kitchen.</p>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <span class="tag-pill">Spices & Craft</span>
+                        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/120f0d/e5b869?text=Spices'" alt="Spices">
+                    </div>
+                    <div class="card-body">
+                        <h3>The Art of Slow-Roasted Whole Spices</h3>
+                        <p>Discover how dry-roasting cumin, coriander, and cardamom unlocks essential oils for deeper aroma and balanced flavor.</p>
+                        <div class="card-footer">
+                            <span style="font-size: 13px; color: var(--text-muted);"><i class="far fa-calendar"></i> Dec 2026</span>
+                            <span style="font-size: 13px; color: var(--accent); font-weight: 600;">4 Min Read</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <span class="tag-pill">Fresh Produce</span>
+                        <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/120f0d/e5b869?text=Produce'" alt="Seasonal Produce">
+                    </div>
+                    <div class="card-body">
+                        <h3>Why Farm-Fresh Ingredients Matter</h3>
+                        <p>Cooking with morning-harvested vegetables brings natural sweetness, vibrant color, and superior nutrition to every dish.</p>
+                        <div class="card-footer">
+                            <span style="font-size: 13px; color: var(--text-muted);"><i class="far fa-calendar"></i> Dec 2026</span>
+                            <span style="font-size: 13px; color: var(--accent); font-weight: 600;">3 Min Read</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <span class="tag-pill">Beverages</span>
+                        <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/120f0d/e5b869?text=Coolers'" alt="Coolers">
+                    </div>
+                    <div class="card-body">
+                        <h3>Pairing Mint & Citrus Coolers with BBQ</h3>
+                        <p>How crisp garden mint and fresh lime cleanse the palate alongside smoky charcoal-grilled platters.</p>
+                        <div class="card-footer">
+                            <span style="font-size: 13px; color: var(--text-muted);"><i class="far fa-calendar"></i> Jan 2027</span>
+                            <span style="font-size: 13px; color: var(--accent); font-weight: 600;">5 Min Read</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 7: DEDICATED CONTACT & TABLE BOOKING PAGE -->
+        <section id="contact" class="page">
+            <div class="page-banner">
+                <h1>Contact & Table Reservations</h1>
+                <p>Dedicated contact desk for table bookings, custom orders, catering inquiries, and direct feedback.</p>
+            </div>
+
+            <div class="contact-layout">
+                <div class="info-box">
+                    <h3>Visit Zaiqa Kitchen</h3>
+                    <p style="color: #d6d3d1; line-height: 1.6;">We welcome walk-in guests and advance table bookings for lunch, dinner, and weekend celebrations.</p>
+
+                    <div class="info-row">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div><strong>Location</strong><p style="color:#a8a29e;">Plot 42-B, MM Alam Road, Gulberg III, Lahore</p></div>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-phone-alt"></i>
+                        <div><strong>Reservations & Delivery</strong><p style="color:#a8a29e;">+92 300 1234567 / 042-35712345</p></div>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-envelope"></i>
+                        <div><strong>Email Us</strong><p style="color:#a8a29e;">reservations@zaiqakitchen.pk</p></div>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-clock"></i>
+                        <div><strong>Dining Hours</strong><p style="color:#a8a29e;">Monday – Sunday: 12:00 PM to 1:00 AM</p></div>
+                    </div>
+                </div>
+
+                <div class="form-container" style="max-width: 100%; margin: 0;">
+                    <h2>Send Message or Book Table</h2>
+                    <p class="form-subtitle">Dedicated Contact Form — connects to <code>contact_save.php</code> in your MySQL database.</p>
+                    <form id="contactForm" onsubmit="handleContactPreview(event)">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="contactName" name="name" required placeholder="e.g. Ayesha Khan">
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="contactEmail" name="email" required placeholder="name@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Message / Table Booking or Order Details</label>
+                            <textarea id="contactMessage" name="message" rows="4" required placeholder="Write number of guests, preferred time, or food items..."></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%; justify-content: center;">
+                            <i class="fas fa-paper-plane"></i> Submit Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEPARATE CUSTOMER AUTHENTICATION PORTAL: LOGIN & SIGNUP -->
+        <section id="auth" class="page">
+            <div class="page-banner" style="padding: 45px 25px; margin-bottom: 30px;">
+                <h1>Customer Portal</h1>
+                <p>Sign in or create an account to save your favorite orders and table reservations.</p>
+            </div>
+
+            <div class="form-container" id="loginBox">
+                <h2>Welcome Back</h2>
+                <p class="form-subtitle">Login with your registered email and password.</p>
+                <form id="loginForm" onsubmit="handleLoginPreview(event)">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="loginEmail" name="email" required placeholder="Enter registered email">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" name="password" required placeholder="Enter your password">
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%; justify-content: center;">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+                <p style="text-align:center; margin-top:18px; font-size: 14px; color: var(--text-muted);">
+                    Don't have an account? <a onclick="toggleAuth()" style="color:var(--accent); font-weight:700; text-decoration: none; cursor: pointer;">Create Account</a>
+                </p>
+            </div>
+
+            <div class="form-container" id="signupBox" style="display: none;">
+                <h2>Create New Account</h2>
+                <p class="form-subtitle">Register now — connects to <code>signup.php</code> & MySQL <code>users</code> table.</p>
+                <form id="signupForm" onsubmit="handleSignupPreview(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="signupName" name="fullname" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="signupEmail" name="email" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label>Password (minimum 6 characters)</label>
+                        <input type="password" id="signupPass" name="password" required placeholder="Create a strong password">
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%; justify-content: center;">
+                        <i class="fas fa-user-plus"></i> Sign Up
+                    </button>
+                </form>
+                <p style="text-align:center; margin-top:18px; font-size: 14px; color: var(--text-muted);">
+                    Already have an account? <a onclick="toggleAuth()" style="color:var(--accent); font-weight:700; text-decoration: none; cursor: pointer;">Login</a>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- RICH MULTI-COLUMN FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <div class="footer-logo"><i class="fas fa-utensils" style="color: var(--accent);"></i> Zaiqa <span>Kitchen</span></div>
+                <p>Crafting authentic culinary experiences with fresh ingredients, rich spices, and warm Pakistani hospitality since 2015.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a onclick="showPage('home')">Home</a></li>
+                    <li><a onclick="showPage('about')">About Us</a></li>
+                    <li><a onclick="showPage('menu')">Full Food Menu</a></li>
+                    <li><a onclick="showPage('services')">Our Services</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Explore</h4>
+                <ul>
+                    <li><a onclick="showPage('gallery')">Food Gallery</a></li>
+                    <li><a onclick="showPage('blogs')">Culinary Blogs</a></li>
+                    <li><a onclick="showPage('contact')">Book a Table</a></li>
+                    <li><a onclick="showPage('auth')">Customer Portal</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Opening Hours & Contact</h4>
+                <p><i class="fas fa-map-marker-alt" style="color:var(--accent);"></i> MM Alam Road, Gulberg III, Lahore</p>
+                <p><i class="fas fa-phone" style="color:var(--accent);"></i> +92 300 1234567</p>
+                <p><i class="fas fa-clock" style="color:var(--accent);"></i> Mon - Sun: 12:00 PM – 1:00 AM</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="social-icons">
+                <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <p>&copy; 2027 Zaiqa Kitchen | Semester Project. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigate between interactive preview pages and update active nav link
+        function showPage(pageId) {
+            try {
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                document.querySelectorAll('nav ul li a').forEach(a => a.classList.remove('active'));
+
+                const pageEl = document.getElementById(pageId);
+                const navEl = document.getElementById('nav-' + pageId);
+                if (pageEl) pageEl.classList.add('active');
+                if (navEl) navEl.classList.add('active');
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } catch (err) {
+                showStatus('Navigation error: ' + err.message);
+            }
+        }
+
+        // Filter menu cards by selected food category
+        function filterMenu(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+
+            document.querySelectorAll('.menu-card').forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Toggle between Login and Signup cards
+        function toggleAuth() {
+            const loginBox = document.getElementById('loginBox');
+            const signupBox = document.getElementById('signupBox');
+            if (!loginBox || !signupBox) return;
+
+            if (loginBox.style.display === 'none') {
+                loginBox.style.display = 'block';
+                signupBox.style.display = 'none';
+            } else {
+                loginBox.style.display = 'none';
+                signupBox.style.display = 'block';
+            }
+        }
+
+        // Display non-blocking status banner inside preview
+        function showStatus(msg) {
+            const banner = document.getElementById('statusBanner');
+            const text = document.getElementById('statusText');
+            if (banner && text) {
+                text.textContent = msg;
+                banner.classList.add('show');
+            }
+        }
+
+        function hideStatus() {
+            const banner = document.getElementById('statusBanner');
+            if (banner) banner.classList.remove('show');
+        }
+
+        // Pre-fill contact form when ordering a dish or deal in preview
+        function orderDish(dishName) {
+            showPage('contact');
+            const msgField = document.getElementById('contactMessage');
+            if (msgField) {
+                msgField.value = 'Order / Booking Request: ' + dishName;
+            }
+            showStatus('Selected "' + dishName + '" — complete your details below to book or order.');
+        }
+
+        // Preview handlers for forms (no native alert/confirm)
+        function handleContactPreview(e) {
+            e.preventDefault();
+            const name = document.getElementById('contactName').value.trim();
+            showStatus('Thank you, ' + name + '! Your inquiry is ready to be saved to MySQL via contact_save.php.');
+            e.target.reset();
+        }
+
+        function handleLoginPreview(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            showStatus('Login submitted for ' + email + ' (handled by login.php with MySQL password_verify).');
+            e.target.reset();
+        }
+
+        function handleSignupPreview(e) {
+            e.preventDefault();
+            const pass = document.getElementById('signupPass').value;
+            const name = document.getElementById('signupName').value.trim();
+            if (pass.length < 6) {
+                showStatus('Password must be at least 6 characters long.');
+                return false;
+            }
+            showStatus('Account ready for ' + name + ' (handled by signup.php with hashed password in MySQL).');
+            e.target.reset();
+            toggleAuth();
+            return false;
+        }
+    </script>
+</body>
+</html>
